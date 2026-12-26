@@ -7,22 +7,90 @@
 
 
     <title>Document</title>
-</head>
+<style>
+    /* Dark premium Jayvik */
+    body{margin:0;padding:20px;font-family:system-ui;background:linear-gradient(#10233f,#05070d);color:#fff}
+    h1{font-size:42px;text-align:center}
+    textarea,button{width:100%;padding:16px;border-radius:16px;font-size:18px;box-sizing:border-box}
+    textarea{height:150px;background:#07101e;color:#fff}
+    button{background:linear-gradient(90deg,#0cf,#0e6);border:0;font-weight:800;margin:12px 0}
+    .c{background:#101827;border:1px solid #345;border-radius:20px;padding:18px;margin:14px auto;max-width:760px}
+    .o{width:125px;height:125px;border-radius:50%;background:#223;display:grid;place-items:center;font-size:36px;font-weight:900;margin:auto}
+    .bar{height:13px;background:#223;border-radius:9px;overflow:hidden}#m{height:100%;width:0}
+    .chip{background:#421622;color:#ffb3c1;padding:6px 10px;border-radius:99px;margin:3px;display:inline-block}
+    .st{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;text-align:center}.st div{background:#0b1220;padding:12px;border-radius:14px}
+    @media(max-width:560px){h1{font-size:32px}}
+
+/* Center layout */body>*{max-width:760px;margin-left:auto;margin-right:auto}
+</style></head>
 <body>
     
     <h1>ScamShield</h1>
-    <textarea id=""t"></textarea>
-    <button onclick=""check()">Check</button>"
-    <pre id=""o"></pre>
+    <!-- Shield header: app olakh -->
+    <p style=text-align:center>Jayvik Labs SMS WhatsApp Link UPI tapasa</p>
+    <!-- Dashboard: ekun check -->
+<div class="c">
+    <div class="st">
+        <div><b id=total>0</b><br>Total</div>
+        <div><b id=high>0</b><br>High Risk</div>
+        <div><b>24x7</b><br>Suraksha</div>
+    </div>
+</div>
+<!-- Message: paste kara -->-
+<textarea name="" id="t" placeholder="Message_paste_kara"></textarea>
+    <button onclick=check()>Check</button>
+    <!-- Result: score dhoka -->
+     <div class="c">
+        <div class="o" id="s">--</div>
+        <h2 id="l">Result</h2>
+        <div class="bar">
+            <div id="m"></div>
+        </div>
+        <div id="chips"></div>
+        <p id="a">Safe_Action</p>
+     </div>
+    <!-- History: june check -->
+     <div class="c">
+        <h3>History</h3>
+        <ul id="hist"></ul>
+     </div>
     <script>
+        // Elements ghya: screen bhag
+        const el=id=>document.getElementById(id);
+        const t=el('t'),s=el('s'),l=el('l'),m=el('m'),chips=el('chips'),a=el('a');
         // Backend la vichara
         async function check(){
+            // Check suru
+            a.textContent='Checking';
             const o={method:'POST',
                 headers:{'Content-Type':'application/json'},
        body:JSON.stringify({text:t.value})};
              const r=await fetch('/api/check',o);
-             o.textContent=await r.text();   
+             // Result data ghya
+             const d=await r.json();
+             // Score rang: lal pivla hirva
+             const c=d.score>=60?'#f43':d.score>=30?'#fc0':'#0e6';
+             // Score circle ani meter
+             s.textContent=d.score;l.textContent=d.level+' Risk';
+             s.style.background=c;m.style.width=d.score+'%';m.style.background=c;
+             // Reasons chips dakha
+             chips.innerHTML=d.reasons.map(x=>'<span class=chip>'+x+'</span>').join('');
+             // Safe action dakha
+             a.textContent='Safe Action: '+d.action;load();
+
             }
+            // History ani dashboard load
+            async function load(){
+                // Backend history ghya
+                const h=await(await fetch('/api/history')).json();
+                // Dashboard ankade
+                total.textContent=h.length;high.textContent=h.filter(x=>x.level=='HIGH').length;
+                // History list dakha
+                hist.innerHTML=h.map(x=>'<li>'+x.score+' '+x.level+'</li>').join('');
+            }
+            // Page ughadtach load
+            load();
+            
     </script>
 </body>
 </html>

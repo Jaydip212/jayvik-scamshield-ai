@@ -14,6 +14,9 @@ export default function App() {
             setResult(d);
             setHist([d,...hist]);
         }
+        // Shield header ani dashboard
+        // Result card: score karan action
+        // History list: june check
         return (
             <main>
 <h1>ScamShield</h1>                
@@ -21,7 +24,10 @@ export default function App() {
 <textarea value={text} onChange={e=>setText(e.target.value)} />
     <button onClick={check}>Check</button>
     {result && <p>Score {result.score}</p>}
-
+<p>Dashboard Total {hist.length}</p>
+{result && <p>{result.level} {result.reasons.join(', ')}</p>}
+{result && <p>Safe Action {result.action}</p>}
+<ul>{hist.map((x,i)=><li key={i}>{x.score} {x.level}</li>)}</ul>
             </main>
         )
         }
