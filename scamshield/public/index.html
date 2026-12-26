@@ -1,0 +1,28 @@
+<!-- Screen: message -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=       , initial-scale=1.0">
+
+
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>ScamShield</h1>
+    <textarea id=""t"></textarea>
+    <button onclick=""check()">Check</button>"
+    <pre id=""o"></pre>
+    <script>
+        // Backend la vichara
+        async function check(){
+            const o={method:'POST',
+                headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({text:t.value})};
+             const r=await fetch('/api/check',o);
+             o.textContent=await r.text();   
+            }
+    </script>
+</body>
+</html>
